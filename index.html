@@ -7,22 +7,24 @@
     <title>Tebak Huruf Hijaiyah — Saktah Tarbiyah</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Nunito:wght@600;700;800;900&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap"
         rel="stylesheet">
     <style>
         :root {
-            --bg-cream: #F5F2EB;
+            --bg-cream: #F6F2EA;
             --card-ivory: #FFFDF9;
-            --sage-dark: #2C4030;
-            --sage-mid: #4B6B52;
-            --sage-light: #E4ECE5;
-            --sky-soft: #DCECF7;
-            --sky-accent: #4A8DB7;
-            --gold-star: #F4B400;
+            --sage-dark: #283D2E;
+            --sage-mid: #476850;
+            --sage-light: #E3ECE4;
+            --sky-soft: #DFEFFA;
+            --sky-accent: #3F88B5;
+            --sun-soft: #FFF4CC;
+            --gold-star: #F2B100;
             --coral-soft: #FDE8E8;
             --coral-text: #C53030;
-            --text-main: #233026;
-            --text-muted: #66756A;
+            --text-main: #223025;
+            --text-muted: #5F7064;
         }
 
         * {
@@ -35,8 +37,11 @@
         body {
             font-family: 'Nunito', sans-serif;
             background-color: var(--bg-cream);
-            background-image: radial-gradient(#d8d2c5 1px, transparent 1px);
-            background-size: 20px 20px;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(63, 136, 181, 0.14) 0, transparent 36%),
+                radial-gradient(circle at 85% 80%, rgba(71, 104, 80, 0.14) 0, transparent 38%),
+                radial-gradient(#dcd5c7 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 22px 22px;
             color: var(--text-main);
             min-height: 100vh;
             display: flex;
@@ -48,71 +53,117 @@
 
         .app-container {
             width: 100%;
-            max-width: 480px;
+            max-width: 500px;
             background: var(--card-ivory);
-            border-radius: 28px;
-            border: 2.5px solid #E2DDD2;
-            box-shadow: 0 12px 30px rgba(44, 64, 48, 0.08);
-            padding: 24px 20px;
+            border-radius: 32px;
+            border: 3px solid #E4DEC9;
+            box-shadow: 0 16px 36px rgba(40, 61, 46, 0.10);
+            padding: 20px 20px 26px;
             text-align: center;
             position: relative;
         }
 
+        .utility-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
         .brand-badge {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             background: var(--sage-light);
             color: var(--sage-dark);
             font-size: 12px;
             font-weight: 800;
-            padding: 5px 14px;
+            padding: 6px 14px;
             border-radius: 99px;
-            letter-spacing: 0.4px;
-            margin-bottom: 10px;
+            letter-spacing: 0.3px;
+        }
+
+        .music-toggle-btn {
+            background: var(--sky-soft);
+            color: var(--sky-accent);
+            border: 1.5px solid #BCE0F5;
+            border-radius: 99px;
+            padding: 5px 12px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .music-toggle-btn.off {
+            background: #EFECE6;
+            color: #7A857E;
+            border-color: #DCD7CC;
         }
 
         h1 {
-            font-size: 24px;
-            font-weight: 900;
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
             color: var(--sage-dark);
-            line-height: 1.25;
+            line-height: 1.2;
             margin-bottom: 6px;
         }
 
         .subtitle {
             font-size: 14px;
             color: var(--text-muted);
-            margin-bottom: 20px;
+            margin-bottom: 16px;
+            line-height: 1.45;
+        }
+
+        .age-pill {
+            display: inline-block;
+            background: var(--sun-soft);
+            color: #8A5D00;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 99px;
+            margin-bottom: 10px;
         }
 
         .level-list {
             display: flex;
             flex-direction: column;
             gap: 12px;
-            margin-top: 10px;
         }
 
         .level-btn {
             background: #FFFFFF;
-            border: 2px solid #DCE3DC;
-            border-radius: 20px;
-            padding: 16px 18px;
+            border: 2.5px solid #DCE4DD;
+            border-radius: 22px;
+            padding: 15px 18px;
             text-align: left;
             cursor: pointer;
             transition: all 0.2s ease;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            box-shadow: 0 4px 0 #E4EAE5;
         }
 
         .level-btn:hover {
-            border-color: var(--sage-dark);
-            background: var(--sage-light);
+            border-color: var(--sage-mid);
+            background: #F3F8F4;
             transform: translateY(-2px);
+        }
+
+        .level-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #E4EAE5;
         }
 
         .level-title {
             font-size: 16px;
-            font-weight: 800;
+            font-weight: 900;
             color: var(--sage-dark);
             display: block;
         }
@@ -126,21 +177,29 @@
 
         .level-icon {
             font-size: 28px;
+            background: var(--sky-soft);
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
 
         .top-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
             gap: 8px;
         }
 
         .btn-back {
             background: #EFECE4;
             border: none;
-            border-radius: 12px;
-            padding: 8px 12px;
+            border-radius: 14px;
+            padding: 8px 13px;
             font-family: inherit;
             font-weight: 800;
             font-size: 13px;
@@ -149,16 +208,16 @@
         }
 
         .star-counter {
-            background: #FFF8E1;
-            border: 2px solid #FDE293;
+            background: #FFF7D6;
+            border: 2px solid #F9DF8A;
             border-radius: 99px;
             padding: 6px 14px;
             font-weight: 900;
             font-size: 15px;
-            color: #B07D00;
+            color: #9E6E00;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
         }
 
         .progress-pill {
@@ -170,59 +229,167 @@
             border-radius: 99px;
         }
 
+        /* Jalur Petualangan Karakter Berjalan */
+        .adventure-track {
+            background: linear-gradient(180deg, #E3F2FD 0%, #F1F8E9 72%, #D7ECC8 72%, #C5E1A5 100%);
+            border: 2px solid #CDE2D0;
+            border-radius: 22px;
+            height: 76px;
+            margin-bottom: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            top: 10px;
+            font-size: 18px;
+            opacity: 0.85;
+            animation: driftCloud 12s linear infinite;
+        }
+
+        .cloud.c1 {
+            left: 10%;
+            animation-duration: 14s;
+        }
+
+        .cloud.c2 {
+            left: 58%;
+            top: 16px;
+            font-size: 15px;
+            animation-duration: 19s;
+        }
+
+        .goal-flag {
+            position: absolute;
+            right: 12px;
+            bottom: 18px;
+            font-size: 24px;
+            z-index: 2;
+        }
+
+        .walker-wrap {
+            position: absolute;
+            bottom: 10px;
+            left: 14px;
+            transition: left 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .walker-svg {
+            width: 44px;
+            height: 48px;
+            filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.15));
+        }
+
+        .walker-wrap.walking .leg-left {
+            transform-origin: 16px 32px;
+            animation: swingLegA 0.28s ease-in-out infinite alternate;
+        }
+
+        .walker-wrap.walking .leg-right {
+            transform-origin: 28px 32px;
+            animation: swingLegB 0.28s ease-in-out infinite alternate;
+        }
+
+        .walker-wrap.walking .walker-svg {
+            animation: hopStep 0.28s ease-in-out infinite alternate;
+        }
+
+        @keyframes swingLegA {
+            from {
+                transform: rotate(-28deg);
+            }
+
+            to {
+                transform: rotate(28deg);
+            }
+        }
+
+        @keyframes swingLegB {
+            from {
+                transform: rotate(28deg);
+            }
+
+            to {
+                transform: rotate(-28deg);
+            }
+        }
+
+        @keyframes hopStep {
+            from {
+                transform: translateY(0px);
+            }
+
+            to {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes driftCloud {
+            0% {
+                transform: translateX(-20px);
+            }
+
+            50% {
+                transform: translateX(22px);
+            }
+
+            100% {
+                transform: translateX(-20px);
+            }
+        }
+
         .hijaiyah-card {
-            background: linear-gradient(145deg, #2C4030, #3A5440);
+            background: linear-gradient(155deg, #283D2E 0%, #3A5943 68%, #47748E 100%);
             color: #FFFDF9;
-            border-radius: 26px;
+            border-radius: 28px;
             padding: 20px 16px 18px;
-            margin-bottom: 16px;
-            box-shadow: 0 8px 20px rgba(44, 64, 48, 0.18);
+            margin-bottom: 14px;
+            box-shadow: 0 10px 24px rgba(40, 61, 46, 0.20);
+            border: 2px solid rgba(255, 255, 255, 0.22);
+            animation: cardFloat 3.6s ease-in-out infinite;
+        }
+
+        @keyframes cardFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-3px);
+            }
         }
 
         .harakat-tag {
             display: inline-block;
-            background: rgba(255, 255, 255, 0.14);
-            color: #EAF3EC;
+            background: rgba(255, 255, 255, 0.16);
+            color: #F2F9F4;
             font-size: 12px;
-            font-weight: 700;
-            padding: 4px 12px;
+            font-weight: 800;
+            padding: 5px 14px;
             border-radius: 99px;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
         }
 
         .arabic-char {
             font-family: 'Amiri', serif;
-            font-size: 106px;
+            font-size: 108px;
             line-height: 1.25;
-            margin: 2px 0 8px;
-            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-
-        .sound-btn {
-            background: rgba(255, 255, 255, 0.18);
-            border: 1.5px solid rgba(255, 255, 255, 0.35);
-            color: #FFFFFF;
-            font-family: inherit;
-            font-weight: 800;
-            font-size: 14px;
-            padding: 9px 18px;
-            border-radius: 99px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: transform 0.15s ease, background 0.15s ease;
-        }
-
-        .sound-btn:active {
-            transform: scale(0.95);
+            margin: 2px 0;
+            text-shadow: 0 5px 14px rgba(0, 0, 0, 0.25);
         }
 
         .question-prompt {
             font-size: 15px;
             font-weight: 800;
             color: var(--sage-dark);
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .options-grid {
@@ -233,16 +400,16 @@
 
         .option-btn {
             background: #FFFFFF;
-            border: 2.5px solid #DCE3DC;
-            border-radius: 18px;
-            padding: 16px 10px;
-            font-family: inherit;
-            font-size: 21px;
-            font-weight: 900;
+            border: 2.5px solid #DCE4DD;
+            border-radius: 20px;
+            padding: 15px 10px;
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
             color: var(--sage-dark);
             cursor: pointer;
             transition: all 0.18s ease;
-            box-shadow: 0 4px 0 #DCE3DC;
+            box-shadow: 0 4px 0 #DCE4DD;
         }
 
         .option-btn:hover:not(:disabled) {
@@ -253,14 +420,14 @@
 
         .option-btn:active:not(:disabled) {
             transform: translateY(2px);
-            box-shadow: 0 1px 0 #DCE3DC;
+            box-shadow: 0 1px 0 #DCE4DD;
         }
 
         .option-btn.correct {
-            background: #D7F5DF;
-            border-color: #2E8B57;
-            color: #1B5E38;
-            box-shadow: 0 4px 0 #2E8B57;
+            background: #D6F5DF;
+            border-color: #2A8A54;
+            color: #185A35;
+            box-shadow: 0 4px 0 #2A8A54;
             animation: bouncePop 0.45s ease;
         }
 
@@ -273,9 +440,9 @@
         }
 
         .feedback-banner {
-            margin-top: 16px;
-            padding: 15px 14px;
-            border-radius: 20px;
+            margin-top: 14px;
+            padding: 14px;
+            border-radius: 22px;
             font-weight: 900;
             font-size: 18px;
             display: none;
@@ -287,17 +454,17 @@
 
         .feedback-banner.show-success {
             display: flex;
-            background: linear-gradient(135deg, #FFFBEA, #FFE999);
-            border: 2.5px solid #F4B400;
-            color: #6B4200;
-            box-shadow: 0 8px 20px rgba(244, 180, 0, 0.25);
-            animation: joyfulHop 0.65s ease;
+            background: linear-gradient(135deg, #FFFCE8, #FFE58F);
+            border: 2.5px solid #F2B100;
+            color: #6B4100;
+            box-shadow: 0 8px 20px rgba(242, 177, 0, 0.25);
+            animation: joyfulHop 0.7s ease;
         }
 
         .feedback-sub {
             font-size: 13px;
             font-weight: 800;
-            color: #8F5B00;
+            color: #8A5800;
         }
 
         .feedback-banner.show-retry {
@@ -320,8 +487,9 @@
         }
 
         .finish-title {
-            font-size: 26px;
-            font-weight: 900;
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            font-size: 27px;
+            font-weight: 700;
             color: var(--sage-dark);
             margin-bottom: 8px;
         }
@@ -338,19 +506,19 @@
             background: var(--sage-dark);
             color: #FFFFFF;
             border: none;
-            border-radius: 18px;
+            border-radius: 20px;
             padding: 16px;
             font-family: inherit;
             font-size: 16px;
             font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 5px 0 #1B291E;
+            box-shadow: 0 5px 0 #1A281E;
             transition: transform 0.15s ease;
         }
 
         .primary-btn:active {
             transform: translateY(3px);
-            box-shadow: 0 2px 0 #1B291E;
+            box-shadow: 0 2px 0 #1A281E;
         }
 
         .hidden {
@@ -363,7 +531,7 @@
             font-size: 26px;
             pointer-events: none;
             z-index: 999;
-            animation: fallStar 1.45s ease-in forwards;
+            animation: fallStar 1.5s ease-in forwards;
         }
 
         @keyframes fallStar {
@@ -394,11 +562,11 @@
 
         @keyframes joyfulHop {
             0% {
-                transform: translateY(8px) scale(0.86);
+                transform: translateY(8px) scale(0.85);
             }
 
             35% {
-                transform: translateY(-7px) scale(1.08) rotate(-2deg);
+                transform: translateY(-8px) scale(1.09) rotate(-2deg);
             }
 
             65% {
@@ -437,9 +605,16 @@
     <div class="app-container">
         <!-- LAYAR 1: PILIH LEVEL -->
         <div id="start-screen">
-            <span class="brand-badge">SAKTAH TARBIYAH • MEDIA BELAJAR</span>
+            <div class="utility-row">
+                <span class="brand-badge">SAKTAH TARBIYAH • MEDIA BELAJAR</span>
+                <button class="music-toggle-btn" id="music-toggle" onclick="toggleBackgroundMusic()">
+                    🎵 Instrumen: ON
+                </button>
+            </div>
+
+            <span class="age-pill">✨ Petualangan Huruf PAUD • TK • SD</span>
             <h1>Tebak Huruf Hijaiyah</h1>
-            <p class="subtitle">Dengarkan bunyinya pelan-pelan, perhatikan harakatnya, lalu kumpulkan bintang!</p>
+            <p class="subtitle">Bantu adik kecil melangkah sampai garis bintang dengan menjawab huruf & harakatnya!</p>
 
             <div class="level-list">
                 <button class="level-btn" onclick="startGame(1)">
@@ -473,15 +648,40 @@
             <div class="top-bar">
                 <button class="btn-back" onclick="goHome()">← Menu</button>
                 <div class="progress-pill" id="progress-text">Soal 1 / 8</div>
+                <button class="music-toggle-btn" id="music-toggle-game" onclick="toggleBackgroundMusic()">
+                    🎵 ON
+                </button>
                 <div class="star-counter">⭐ <span id="star-score">0</span></div>
+            </div>
+
+            <!-- Jalur Orang Berjalan -->
+            <div class="adventure-track">
+                <span class="cloud c1">☁️</span>
+                <span class="cloud c2">☁️</span>
+                <div class="walker-wrap" id="walker">
+                    <svg class="walker-svg" viewBox="0 0 44 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Kaki Kiri & Kanan -->
+                        <rect class="leg-left" x="14" y="32" width="5" height="12" rx="2.5" fill="#283D2E" />
+                        <rect class="leg-right" x="25" y="32" width="5" height="12" rx="2.5" fill="#283D2E" />
+                        <!-- Baju -->
+                        <rect x="12" y="21" width="20" height="13" rx="6" fill="#3F88B5" />
+                        <!-- Kepala -->
+                        <circle cx="22" cy="14" r="8" fill="#FFD6B0" />
+                        <!-- Peci / Kopiah -->
+                        <path d="M15 11C15 7.5 29 7.5 29 11H15Z" fill="#283D2E" />
+                        <!-- Mata & Senyum -->
+                        <circle cx="19.5" cy="14.5" r="1.3" fill="#223025" />
+                        <circle cx="24.5" cy="14.5" r="1.3" fill="#223025" />
+                        <path d="M19.8 17.5C21 19 23 19 24.2 17.5" stroke="#223025" stroke-width="1.5"
+                            stroke-linecap="round" />
+                    </svg>
+                </div>
+                <span class="goal-flag">🌟</span>
             </div>
 
             <div class="hijaiyah-card">
                 <div class="harakat-tag" id="harakat-label">Harakat Fathah</div>
                 <div class="arabic-char" id="arabic-display">بَ</div>
-                <button class="sound-btn" onclick="speakCurrent()">
-                    🔊 Dengarkan Bunyi
-                </button>
             </div>
 
             <p class="question-prompt">Bagaimana bunyi bacaan huruf di atas?</p>
@@ -493,9 +693,9 @@
 
         <!-- LAYAR 3: SELESAI -->
         <div id="finish-screen" class="hidden finish-box">
-            <span class="brand-badge">ALHAMDULILLAH SELESAI!</span>
+            <span class="brand-badge">ALHAMDULILLAH SAMPAI TUJUAN!</span>
             <div class="big-stars" id="final-stars">⭐⭐⭐</div>
-            <h2 class="finish-title">MasyaAllah, Hebat!</h2>
+            <h2 class="finish-title">Masya Allah, Hebat Banget!</h2>
             <p class="finish-score" id="final-summary">
                 Kamu berhasil mengumpulkan 8 bintang hari ini!
             </p>
@@ -506,121 +706,205 @@
     <script>
         const QUESTION_BANK = {
             1: [
-                { char: "بَ", harakat: "Fathah (di atas)", answer: "Ba", audioKey: "ba", fallbackLabel: "Ba", options: ["Ba", "Ta", "Tsa", "Na"] },
-                { char: "تَ", harakat: "Fathah (di atas)", answer: "Ta", audioKey: "ta", fallbackLabel: "Ta", options: ["Ba", "Ta", "Tsa", "Na"] },
-                { char: "ثَ", harakat: "Fathah (di atas)", answer: "Tsa", audioKey: "tsa", fallbackLabel: "Tsa", options: ["Tsa", "Ta", "Sa", "Ya"] },
-                { char: "جَ", harakat: "Fathah (di atas)", answer: "Ja", audioKey: "ja", fallbackLabel: "Ja", options: ["Ja", "Ha", "Kho", "Ba"] },
-                { char: "حَ", harakat: "Fathah (di atas)", answer: "Ha", audioKey: "ha", fallbackLabel: "Ha", options: ["Ja", "Ha", "Kho", "Ma"] },
-                { char: "خَ", harakat: "Fathah (di atas)", answer: "Kho", audioKey: "kho", fallbackLabel: "Kho", options: ["Ha", "Ja", "Gho", "Kho"] },
-                { char: "دَ", harakat: "Fathah (di atas)", answer: "Da", audioKey: "da", fallbackLabel: "Da", options: ["Da", "Dza", "Ro", "Za"] },
-                { char: "رَ", harakat: "Fathah (di atas)", answer: "Ro", audioKey: "ro", fallbackLabel: "Ro", options: ["Da", "Za", "Ro", "Wa"] },
-                { char: "سَ", harakat: "Fathah (di atas)", answer: "Sa", audioKey: "sa", fallbackLabel: "Sa", options: ["Sya", "Sa", "Tsa", "Ma"] },
-                { char: "مَ", harakat: "Fathah (di atas)", answer: "Ma", audioKey: "ma", fallbackLabel: "Ma", options: ["La", "Na", "Ma", "Wa"] }
+                { char: "بَ", harakat: "Fathah (di atas)", answer: "Ba", options: ["Ba", "Ta", "Tsa", "Na"] },
+                { char: "تَ", harakat: "Fathah (di atas)", answer: "Ta", options: ["Ba", "Ta", "Tsa", "Na"] },
+                { char: "ثَ", harakat: "Fathah (di atas)", answer: "Tsa", options: ["Tsa", "Ta", "Sa", "Ya"] },
+                { char: "جَ", harakat: "Fathah (di atas)", answer: "Ja", options: ["Ja", "Ha", "Kho", "Ba"] },
+                { char: "حَ", harakat: "Fathah (di atas)", answer: "Ha", options: ["Ja", "Ha", "Kho", "Ma"] },
+                { char: "خَ", harakat: "Fathah (di atas)", answer: "Kho", options: ["Ha", "Ja", "Gho", "Kho"] },
+                { char: "دَ", harakat: "Fathah (di atas)", answer: "Da", options: ["Da", "Dza", "Ro", "Za"] },
+                { char: "رَ", harakat: "Fathah (di atas)", answer: "Ro", options: ["Da", "Za", "Ro", "Wa"] },
+                { char: "سَ", harakat: "Fathah (di atas)", answer: "Sa", options: ["Sya", "Sa", "Tsa", "Ma"] },
+                { char: "مَ", harakat: "Fathah (di atas)", answer: "Ma", options: ["La", "Na", "Ma", "Wa"] }
             ],
             2: [
-                { char: "بِ", harakat: "Kasrah (di bawah)", answer: "Bi", audioKey: "bi", fallbackLabel: "Bi", options: ["Ba", "Bi", "Bu", "Ti"] },
-                { char: "تُ", harakat: "Dhommah (di atas)", answer: "Tu", audioKey: "tu", fallbackLabel: "Tu", options: ["Ta", "Ti", "Tu", "Bu"] },
-                { char: "جِ", harakat: "Kasrah (di bawah)", answer: "Ji", audioKey: "ji", fallbackLabel: "Ji", options: ["Ja", "Ji", "Ju", "Hi"] },
-                { char: "خُ", harakat: "Dhommah (di atas)", answer: "Khu", audioKey: "khu", fallbackLabel: "Khu", options: ["Kho", "Khi", "Khu", "Hu"] },
-                { char: "دِ", harakat: "Kasrah (di bawah)", answer: "Di", audioKey: "di", fallbackLabel: "Di", options: ["Da", "Di", "Du", "Ri"] },
-                { char: "رُ", harakat: "Dhommah (di atas)", answer: "Ru", audioKey: "ru", fallbackLabel: "Ru", options: ["Ro", "Ri", "Ru", "Zu"] },
-                { char: "سِ", harakat: "Kasrah (di bawah)", answer: "Si", audioKey: "si", fallbackLabel: "Si", options: ["Sa", "Si", "Su", "Tsi"] },
-                { char: "كُ", harakat: "Dhommah (di atas)", answer: "Ku", audioKey: "ku", fallbackLabel: "Ku", options: ["Ka", "Ki", "Ku", "Qu"] },
-                { char: "لِ", harakat: "Kasrah (di bawah)", answer: "Li", audioKey: "li", fallbackLabel: "Li", options: ["La", "Li", "Lu", "Mi"] },
-                { char: "نُ", harakat: "Dhommah (di atas)", answer: "Nu", audioKey: "nu", fallbackLabel: "Nu", options: ["Na", "Ni", "Nu", "Bu"] }
+                { char: "بِ", harakat: "Kasrah (di bawah)", answer: "Bi", options: ["Ba", "Bi", "Bu", "Ti"] },
+                { char: "تُ", harakat: "Dhommah (di atas)", answer: "Tu", options: ["Ta", "Ti", "Tu", "Bu"] },
+                { char: "جِ", harakat: "Kasrah (di bawah)", answer: "Ji", options: ["Ja", "Ji", "Ju", "Hi"] },
+                { char: "خُ", harakat: "Dhommah (di atas)", answer: "Khu", options: ["Kho", "Khi", "Khu", "Hu"] },
+                { char: "دِ", harakat: "Kasrah (di bawah)", answer: "Di", options: ["Da", "Di", "Du", "Ri"] },
+                { char: "رُ", harakat: "Dhommah (di atas)", answer: "Ru", options: ["Ro", "Ri", "Ru", "Zu"] },
+                { char: "سِ", harakat: "Kasrah (di bawah)", answer: "Si", options: ["Sa", "Si", "Su", "Tsi"] },
+                { char: "كُ", harakat: "Dhommah (di atas)", answer: "Ku", options: ["Ka", "Ki", "Ku", "Qu"] },
+                { char: "لِ", harakat: "Kasrah (di bawah)", answer: "Li", options: ["La", "Li", "Lu", "Mi"] },
+                { char: "نُ", harakat: "Dhommah (di atas)", answer: "Nu", options: ["Na", "Ni", "Nu", "Bu"] }
             ],
             3: [
-                { char: "بً", harakat: "Fathatain (-an)", answer: "Ban", audioKey: "ban", fallbackLabel: "Ban", options: ["Ba", "Ban", "Bin", "Bun"] },
-                { char: "تٍ", harakat: "Kasratain (-in)", answer: "Tin", audioKey: "tin", fallbackLabel: "Tin", options: ["Tan", "Tin", "Tun", "Ti"] },
-                { char: "جٌ", harakat: "Dhommatain (-un)", answer: "Jun", audioKey: "jun", fallbackLabel: "Jun", options: ["Jan", "Jin", "Jun", "Ju"] },
-                { char: "ثً", harakat: "Fathatain (-an)", answer: "Tsan", audioKey: "tsan", fallbackLabel: "Tsan", options: ["Tsan", "Tan", "San", "Yan"] },
-                { char: "ضِ", harakat: "Kasrah (di bawah)", answer: "Dhi", audioKey: "dhi", fallbackLabel: "Dhi", options: ["Si", "Dhi", "Ti", "Zi"] },
-                { char: "عُ", harakat: "Dhommah (di atas)", answer: "'U", audioKey: "u", fallbackLabel: "U", options: ["'A", "'I", "'U", "Ghu"] },
-                { char: "غَ", harakat: "Fathah (di atas)", answer: "Gho", audioKey: "gho", fallbackLabel: "Gho", options: ["'A", "Gho", "Kho", "Fa"] },
-                { char: "قٍ", harakat: "Kasratain (-in)", answer: "Qin", audioKey: "qin", fallbackLabel: "Qin", options: ["Fin", "Kin", "Qin", "Qon"] },
-                { char: "مٌ", harakat: "Dhommatain (-un)", answer: "Mun", audioKey: "mun", fallbackLabel: "Mun", options: ["Man", "Min", "Mun", "Nun"] },
-                { char: "يً", harakat: "Fathatain (-an)", answer: "Yan", audioKey: "yan", fallbackLabel: "Yan", options: ["Ban", "Tan", "Yan", "Nan"] }
+                { char: "بً", harakat: "Fathatain (-an)", answer: "Ban", options: ["Ba", "Ban", "Bin", "Bun"] },
+                { char: "تٍ", harakat: "Kasratain (-in)", answer: "Tin", options: ["Tan", "Tin", "Tun", "Ti"] },
+                { char: "جٌ", harakat: "Dhommatain (-un)", answer: "Jun", options: ["Jan", "Jin", "Jun", "Ju"] },
+                { char: "ثً", harakat: "Fathatain (-an)", answer: "Tsan", options: ["Tsan", "Tan", "San", "Yan"] },
+                { char: "ضِ", harakat: "Kasrah (di bawah)", answer: "Dhi", options: ["Si", "Dhi", "Ti", "Zi"] },
+                { char: "عُ", harakat: "Dhommah (di atas)", answer: "'U", options: ["'A", "'I", "'U", "Ghu"] },
+                { char: "غَ", harakat: "Fathah (di atas)", answer: "Gho", options: ["'A", "Gho", "Kho", "Fa"] },
+                { char: "قٍ", harakat: "Kasratain (-in)", answer: "Qin", options: ["Fin", "Kin", "Qin", "Qon"] },
+                { char: "مٌ", harakat: "Dhommatain (-un)", answer: "Mun", options: ["Man", "Min", "Mun", "Nun"] },
+                { char: "يً", harakat: "Fathatain (-an)", answer: "Yan", options: ["Ban", "Tan", "Yan", "Nan"] }
             ]
         };
 
         const CHEER_SUBTITLES = [
-            "Keren sekali, tambah 1 bintang! ⭐",
-            "Yey! Telinga & matanya fokus banget! 🌟",
-            "Luar biasa, lanjut ke huruf berikutnya! ✨"
+            "Yeay! Adik kecil melangkah makin dekat! ⭐",
+            "Keren sekali, tambah 1 bintang ceria! 🌟",
+            "Asyik! Jalan terus menuju bintang! ✨"
         ];
 
         let currentQuestions = [];
         let currentIndex = 0;
         let stars = 0;
         let isLocked = false;
-        let availableVoices = [];
-        let activeAudio = null;
+        let audioCtx = null;
+        let isMusicOn = true;
+        let bgmInterval = null;
+        let bgmStep = 0;
 
-        function loadVoices() {
-            if ("speechSynthesis" in window) {
-                availableVoices = window.speechSynthesis.getVoices();
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === "suspended") {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSoftKalimbaNote(freq, duration = 0.35, volume = 0.04) {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(freq, now);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(volume, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + duration + 0.02);
+            } catch (e) { }
+        }
+
+        const SOFT_MELODY = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 880.00, 783.99];
+
+        function startBackgroundMusic() {
+            if (!isMusicOn || bgmInterval) return;
+            bgmInterval = setInterval(() => {
+                if (!isMusicOn) return;
+                const note = SOFT_MELODY[bgmStep % SOFT_MELODY.length];
+                playSoftKalimbaNote(note, 0.42, 0.03);
+                bgmStep++;
+            }, 950);
+        }
+
+        function stopBackgroundMusic() {
+            if (bgmInterval) {
+                clearInterval(bgmInterval);
+                bgmInterval = null;
             }
         }
-        loadVoices();
-        if ("speechSynthesis" in window) {
-            window.speechSynthesis.onvoiceschanged = loadVoices;
-        }
 
-        function stopAllAudio() {
-            if (activeAudio) {
-                activeAudio.pause();
-                activeAudio.currentTime = 0;
-                activeAudio = null;
+        function updateMusicButtons() {
+            const btnHome = document.getElementById("music-toggle");
+            const btnGame = document.getElementById("music-toggle-game");
+            if (btnHome) {
+                btnHome.textContent = isMusicOn ? "🎵 Instrumen: ON" : "🔇 Instrumen: OFF";
+                btnHome.classList.toggle("off", !isMusicOn);
             }
-            if ("speechSynthesis" in window) {
-                window.speechSynthesis.cancel();
+            if (btnGame) {
+                btnGame.textContent = isMusicOn ? "🎵 ON" : "🔇 OFF";
+                btnGame.classList.toggle("off", !isMusicOn);
             }
         }
 
-        function playTtsFallback(text, rate = 0.72, pitch = 1.15) {
-            if (!("speechSynthesis" in window)) return;
-            const indoVoice = availableVoices.find(v => v.lang && v.lang.toLowerCase().startsWith("id"));
-            const utter = new SpeechSynthesisUtterance(text);
-            if (indoVoice) utter.voice = indoVoice;
-            utter.lang = "id-ID";
-            utter.rate = rate;
-            utter.pitch = pitch;
-            utter.volume = 1.0;
-            window.speechSynthesis.speak(utter);
+        function toggleBackgroundMusic() {
+            isMusicOn = !isMusicOn;
+            updateMusicButtons();
+            if (isMusicOn) {
+                getAudioContext();
+                startBackgroundMusic();
+            } else {
+                stopBackgroundMusic();
+            }
         }
 
-        // Prioritas 1: putar file ./audio/<key>.mp3 jika ada; Prioritas 2: TTS lembut yang bersih
-        function playAudioWithFallback(key, fallbackSpeakText, rate = 0.70, pitch = 1.12) {
-            stopAllAudio();
-            const audio = new Audio(`./audio/${key}.mp3`);
-            activeAudio = audio;
+        function playCheerMelody() {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                const notes = [
+                    { freq: 523.25, time: 0.00, dur: 0.13 },
+                    { freq: 659.25, time: 0.10, dur: 0.13 },
+                    { freq: 783.99, time: 0.20, dur: 0.14 },
+                    { freq: 1046.50, time: 0.31, dur: 0.16 },
+                    { freq: 1318.51, time: 0.44, dur: 0.38 }
+                ];
 
-            audio.play().catch(() => {
-                playTtsFallback(fallbackSpeakText, rate, pitch);
-            });
+                notes.forEach(n => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(n.freq, now + n.time);
+                    gain.gain.setValueAtTime(0.001, now + n.time);
+                    gain.gain.linearRampToValueAtTime(0.22, now + n.time + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + n.time + n.dur);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + n.time);
+                    osc.stop(now + n.time + n.dur + 0.02);
+                });
+            } catch (e) { }
+        }
+
+        function playGentleRetry() {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(310, now);
+                osc.frequency.setValueAtTime(250, now + 0.15);
+                gain.gain.setValueAtTime(0.14, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.34);
+            } catch (e) { }
         }
 
         function spawnFloatingStars() {
-            const emojis = ["⭐", "✨", "🌟", "🎉"];
-            for (let i = 0; i < 12; i++) {
+            const emojis = ["⭐", "✨", "🌟", "🎉", "💛"];
+            for (let i = 0; i < 14; i++) {
                 const el = document.createElement("div");
                 el.className = "floating-star";
                 el.textContent = emojis[i % emojis.length];
-                el.style.left = `${8 + Math.random() * 84}%`;
-                el.style.animationDelay = `${Math.random() * 0.25}s`;
+                el.style.left = `${6 + Math.random() * 88}%`;
+                el.style.animationDelay = `${Math.random() * 0.28}s`;
                 document.body.appendChild(el);
-                setTimeout(() => el.remove(), 1750);
+                setTimeout(() => el.remove(), 1800);
             }
         }
 
-        function speakCurrent() {
-            const item = currentQuestions[currentIndex];
-            if (!item) return;
-            playAudioWithFallback(item.audioKey, item.fallbackLabel, 0.68, 1.08);
-        }
-
-        function speakCheerfulPraise() {
-            playAudioWithFallback("masyaallah-hebat", "MasyaAlloh, Hebat!", 0.85, 1.28);
+        // Menggerakkan karakter melangkah sesuai jumlah jawaban benar
+        function updateWalkerPosition(stepCount, totalSteps) {
+            const walker = document.getElementById("walker");
+            if (!walker) return;
+            const ratio = Math.min(stepCount / totalSteps, 1);
+            // Rentang posisi kiri dari 14px sampai sekitar 78% lebar jalur
+            const targetLeft = `calc(14px + ${ratio * 74}%)`;
+            walker.classList.add("walking");
+            walker.style.left = targetLeft;
+            setTimeout(() => {
+                walker.classList.remove("walking");
+            }, 750);
         }
 
         function shuffle(array) {
@@ -633,10 +917,15 @@
         }
 
         function startGame(level) {
+            getAudioContext();
+            if (isMusicOn) startBackgroundMusic();
+
             currentQuestions = shuffle(QUESTION_BANK[level]).slice(0, 8);
             currentIndex = 0;
             stars = 0;
             document.getElementById("star-score").textContent = "0";
+            updateWalkerPosition(0, currentQuestions.length);
+
             document.getElementById("start-screen").classList.add("hidden");
             document.getElementById("finish-screen").classList.add("hidden");
             document.getElementById("game-screen").classList.remove("hidden");
@@ -665,8 +954,6 @@
                 btn.onclick = () => checkAnswer(btn, opt, item.answer);
                 container.appendChild(btn);
             });
-
-            setTimeout(() => speakCurrent(), 260);
         }
 
         function checkAnswer(button, selected, correct) {
@@ -679,17 +966,17 @@
                 button.classList.add("correct");
                 stars += 1;
                 document.getElementById("star-score").textContent = stars;
+                updateWalkerPosition(stars, currentQuestions.length);
 
                 const subText = CHEER_SUBTITLES[currentIndex % CHEER_SUBTITLES.length];
+                playCheerMelody();
                 spawnFloatingStars();
 
                 feedbackBox.className = "feedback-banner show-success";
                 feedbackBox.innerHTML = `
-          <div>🎉 MasyaAllah, Hebat! 🌟</div>
+          <div>🎉 Masya Allah, Hebat Banget! 🌟</div>
           <div class="feedback-sub">${subText}</div>
         `;
-
-                setTimeout(() => speakCheerfulPraise(), 220);
 
                 setTimeout(() => {
                     currentIndex++;
@@ -698,13 +985,13 @@
                     } else {
                         showFinishScreen();
                     }
-                }, 2100);
+                }, 1750);
             } else {
                 button.classList.add("wrong");
                 button.disabled = true;
+                playGentleRetry();
                 feedbackBox.className = "feedback-banner show-retry";
-                feedbackBox.innerHTML = "Hampir tepat! Yuk coba dengarkan lagi ya! 🔊";
-                setTimeout(() => speakCurrent(), 240);
+                feedbackBox.innerHTML = "Belum tepat, yuk perhatikan huruf & harakatnya lagi ya!";
             }
         }
 
@@ -713,12 +1000,11 @@
             document.getElementById("finish-screen").classList.remove("hidden");
             document.getElementById("final-summary").innerHTML =
                 `Kamu berhasil mengumpulkan <strong>${stars} Bintang</strong> dari ${currentQuestions.length} soal!<br>Terus semangat belajar mengaji ya!`;
+            playCheerMelody();
             spawnFloatingStars();
-            setTimeout(() => speakCheerfulPraise(), 250);
         }
 
         function goHome() {
-            stopAllAudio();
             document.getElementById("game-screen").classList.add("hidden");
             document.getElementById("finish-screen").classList.add("hidden");
             document.getElementById("start-screen").classList.remove("hidden");
