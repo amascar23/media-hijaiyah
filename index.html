@@ -506,40 +506,40 @@
     <script>
         const QUESTION_BANK = {
             1: [
-                { char: "بَ", harakat: "Fathah (di atas)", answer: "Ba", spokenText: "baa", options: ["Ba", "Ta", "Tsa", "Na"] },
-                { char: "تَ", harakat: "Fathah (di atas)", answer: "Ta", spokenText: "taa", options: ["Ba", "Ta", "Tsa", "Na"] },
-                { char: "ثَ", harakat: "Fathah (di atas)", answer: "Tsa", spokenText: "tsa a", options: ["Tsa", "Ta", "Sa", "Ya"] },
-                { char: "جَ", harakat: "Fathah (di atas)", answer: "Ja", spokenText: "jaa", options: ["Ja", "Ha", "Kho", "Ba"] },
-                { char: "حَ", harakat: "Fathah (di atas)", answer: "Ha", spokenText: "haa", options: ["Ja", "Ha", "Kho", "Ma"] },
-                { char: "خَ", harakat: "Fathah (di atas)", answer: "Kho", spokenText: "khoo", options: ["Ha", "Ja", "Gho", "Kho"] },
-                { char: "دَ", harakat: "Fathah (di atas)", answer: "Da", spokenText: "daa", options: ["Da", "Dza", "Ro", "Za"] },
-                { char: "رَ", harakat: "Fathah (di atas)", answer: "Ro", spokenText: "roo", options: ["Da", "Za", "Ro", "Wa"] },
-                { char: "سَ", harakat: "Fathah (di atas)", answer: "Sa", spokenText: "saa", options: ["Sya", "Sa", "Tsa", "Ma"] },
-                { char: "مَ", harakat: "Fathah (di atas)", answer: "Ma", spokenText: "maa", options: ["La", "Na", "Ma", "Wa"] }
+                { char: "بَ", harakat: "Fathah (di atas)", answer: "Ba", audioKey: "ba", fallbackLabel: "Ba", options: ["Ba", "Ta", "Tsa", "Na"] },
+                { char: "تَ", harakat: "Fathah (di atas)", answer: "Ta", audioKey: "ta", fallbackLabel: "Ta", options: ["Ba", "Ta", "Tsa", "Na"] },
+                { char: "ثَ", harakat: "Fathah (di atas)", answer: "Tsa", audioKey: "tsa", fallbackLabel: "Tsa", options: ["Tsa", "Ta", "Sa", "Ya"] },
+                { char: "جَ", harakat: "Fathah (di atas)", answer: "Ja", audioKey: "ja", fallbackLabel: "Ja", options: ["Ja", "Ha", "Kho", "Ba"] },
+                { char: "حَ", harakat: "Fathah (di atas)", answer: "Ha", audioKey: "ha", fallbackLabel: "Ha", options: ["Ja", "Ha", "Kho", "Ma"] },
+                { char: "خَ", harakat: "Fathah (di atas)", answer: "Kho", audioKey: "kho", fallbackLabel: "Kho", options: ["Ha", "Ja", "Gho", "Kho"] },
+                { char: "دَ", harakat: "Fathah (di atas)", answer: "Da", audioKey: "da", fallbackLabel: "Da", options: ["Da", "Dza", "Ro", "Za"] },
+                { char: "رَ", harakat: "Fathah (di atas)", answer: "Ro", audioKey: "ro", fallbackLabel: "Ro", options: ["Da", "Za", "Ro", "Wa"] },
+                { char: "سَ", harakat: "Fathah (di atas)", answer: "Sa", audioKey: "sa", fallbackLabel: "Sa", options: ["Sya", "Sa", "Tsa", "Ma"] },
+                { char: "مَ", harakat: "Fathah (di atas)", answer: "Ma", audioKey: "ma", fallbackLabel: "Ma", options: ["La", "Na", "Ma", "Wa"] }
             ],
             2: [
-                { char: "بِ", harakat: "Kasrah (di bawah)", answer: "Bi", spokenText: "bii", options: ["Ba", "Bi", "Bu", "Ti"] },
-                { char: "تُ", harakat: "Dhommah (di atas)", answer: "Tu", spokenText: "tuu", options: ["Ta", "Ti", "Tu", "Bu"] },
-                { char: "جِ", harakat: "Kasrah (di bawah)", answer: "Ji", spokenText: "jii", options: ["Ja", "Ji", "Ju", "Hi"] },
-                { char: "خُ", harakat: "Dhommah (di atas)", answer: "Khu", spokenText: "khuu", options: ["Kho", "Khi", "Khu", "Hu"] },
-                { char: "دِ", harakat: "Kasrah (di bawah)", answer: "Di", spokenText: "dii", options: ["Da", "Di", "Du", "Ri"] },
-                { char: "رُ", harakat: "Dhommah (di atas)", answer: "Ru", spokenText: "ruu", options: ["Ro", "Ri", "Ru", "Zu"] },
-                { char: "سِ", harakat: "Kasrah (di bawah)", answer: "Si", spokenText: "sii", options: ["Sa", "Si", "Su", "Tsi"] },
-                { char: "كُ", harakat: "Dhommah (di atas)", answer: "Ku", spokenText: "kuu", options: ["Ka", "Ki", "Ku", "Qu"] },
-                { char: "لِ", harakat: "Kasrah (di bawah)", answer: "Li", spokenText: "lii", options: ["La", "Li", "Lu", "Mi"] },
-                { char: "نُ", harakat: "Dhommah (di atas)", answer: "Nu", spokenText: "nuu", options: ["Na", "Ni", "Nu", "Bu"] }
+                { char: "بِ", harakat: "Kasrah (di bawah)", answer: "Bi", audioKey: "bi", fallbackLabel: "Bi", options: ["Ba", "Bi", "Bu", "Ti"] },
+                { char: "تُ", harakat: "Dhommah (di atas)", answer: "Tu", audioKey: "tu", fallbackLabel: "Tu", options: ["Ta", "Ti", "Tu", "Bu"] },
+                { char: "جِ", harakat: "Kasrah (di bawah)", answer: "Ji", audioKey: "ji", fallbackLabel: "Ji", options: ["Ja", "Ji", "Ju", "Hi"] },
+                { char: "خُ", harakat: "Dhommah (di atas)", answer: "Khu", audioKey: "khu", fallbackLabel: "Khu", options: ["Kho", "Khi", "Khu", "Hu"] },
+                { char: "دِ", harakat: "Kasrah (di bawah)", answer: "Di", audioKey: "di", fallbackLabel: "Di", options: ["Da", "Di", "Du", "Ri"] },
+                { char: "رُ", harakat: "Dhommah (di atas)", answer: "Ru", audioKey: "ru", fallbackLabel: "Ru", options: ["Ro", "Ri", "Ru", "Zu"] },
+                { char: "سِ", harakat: "Kasrah (di bawah)", answer: "Si", audioKey: "si", fallbackLabel: "Si", options: ["Sa", "Si", "Su", "Tsi"] },
+                { char: "كُ", harakat: "Dhommah (di atas)", answer: "Ku", audioKey: "ku", fallbackLabel: "Ku", options: ["Ka", "Ki", "Ku", "Qu"] },
+                { char: "لِ", harakat: "Kasrah (di bawah)", answer: "Li", audioKey: "li", fallbackLabel: "Li", options: ["La", "Li", "Lu", "Mi"] },
+                { char: "نُ", harakat: "Dhommah (di atas)", answer: "Nu", audioKey: "nu", fallbackLabel: "Nu", options: ["Na", "Ni", "Nu", "Bu"] }
             ],
             3: [
-                { char: "بً", harakat: "Fathatain (-an)", answer: "Ban", spokenText: "ban", options: ["Ba", "Ban", "Bin", "Bun"] },
-                { char: "تٍ", harakat: "Kasratain (-in)", answer: "Tin", spokenText: "tin", options: ["Tan", "Tin", "Tun", "Ti"] },
-                { char: "جٌ", harakat: "Dhommatain (-un)", answer: "Jun", spokenText: "jun", options: ["Jan", "Jin", "Jun", "Ju"] },
-                { char: "ثً", harakat: "Fathatain (-an)", answer: "Tsan", spokenText: "tsa an", options: ["Tsan", "Tan", "San", "Yan"] },
-                { char: "ضِ", harakat: "Kasrah (di bawah)", answer: "Dhi", spokenText: "dhii", options: ["Si", "Dhi", "Ti", "Zi"] },
-                { char: "عُ", harakat: "Dhommah (di atas)", answer: "'U", spokenText: "uu", options: ["'A", "'I", "'U", "Ghu"] },
-                { char: "غَ", harakat: "Fathah (di atas)", answer: "Gho", spokenText: "ghoo", options: ["'A", "Gho", "Kho", "Fa"] },
-                { char: "قٍ", harakat: "Kasratain (-in)", answer: "Qin", spokenText: "qin", options: ["Fin", "Kin", "Qin", "Qon"] },
-                { char: "مٌ", harakat: "Dhommatain (-un)", answer: "Mun", spokenText: "mun", options: ["Man", "Min", "Mun", "Nun"] },
-                { char: "يً", harakat: "Fathatain (-an)", answer: "Yan", spokenText: "yan", options: ["Ban", "Tan", "Yan", "Nan"] }
+                { char: "بً", harakat: "Fathatain (-an)", answer: "Ban", audioKey: "ban", fallbackLabel: "Ban", options: ["Ba", "Ban", "Bin", "Bun"] },
+                { char: "تٍ", harakat: "Kasratain (-in)", answer: "Tin", audioKey: "tin", fallbackLabel: "Tin", options: ["Tan", "Tin", "Tun", "Ti"] },
+                { char: "جٌ", harakat: "Dhommatain (-un)", answer: "Jun", audioKey: "jun", fallbackLabel: "Jun", options: ["Jan", "Jin", "Jun", "Ju"] },
+                { char: "ثً", harakat: "Fathatain (-an)", answer: "Tsan", audioKey: "tsan", fallbackLabel: "Tsan", options: ["Tsan", "Tan", "San", "Yan"] },
+                { char: "ضِ", harakat: "Kasrah (di bawah)", answer: "Dhi", audioKey: "dhi", fallbackLabel: "Dhi", options: ["Si", "Dhi", "Ti", "Zi"] },
+                { char: "عُ", harakat: "Dhommah (di atas)", answer: "'U", audioKey: "u", fallbackLabel: "U", options: ["'A", "'I", "'U", "Ghu"] },
+                { char: "غَ", harakat: "Fathah (di atas)", answer: "Gho", audioKey: "gho", fallbackLabel: "Gho", options: ["'A", "Gho", "Kho", "Fa"] },
+                { char: "قٍ", harakat: "Kasratain (-in)", answer: "Qin", audioKey: "qin", fallbackLabel: "Qin", options: ["Fin", "Kin", "Qin", "Qon"] },
+                { char: "مٌ", harakat: "Dhommatain (-un)", answer: "Mun", audioKey: "mun", fallbackLabel: "Mun", options: ["Man", "Min", "Mun", "Nun"] },
+                { char: "يً", harakat: "Fathatain (-an)", answer: "Yan", audioKey: "yan", fallbackLabel: "Yan", options: ["Ban", "Tan", "Yan", "Nan"] }
             ]
         };
 
@@ -554,6 +554,7 @@
         let stars = 0;
         let isLocked = false;
         let availableVoices = [];
+        let activeAudio = null;
 
         function loadVoices() {
             if ("speechSynthesis" in window) {
@@ -565,49 +566,38 @@
             window.speechSynthesis.onvoiceschanged = loadVoices;
         }
 
-        function playCheerMelody() {
-            try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                const ctx = new AudioCtx();
-                const notes = [
-                    { freq: 523.25, time: 0.00, dur: 0.16 },
-                    { freq: 659.25, time: 0.14, dur: 0.16 },
-                    { freq: 783.99, time: 0.28, dur: 0.18 },
-                    { freq: 1046.50, time: 0.44, dur: 0.40 }
-                ];
-
-                notes.forEach(n => {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.type = "triangle";
-                    osc.frequency.setValueAtTime(n.freq, ctx.currentTime + n.time);
-                    gain.gain.setValueAtTime(0.001, ctx.currentTime + n.time);
-                    gain.gain.linearRampToValueAtTime(0.2, ctx.currentTime + n.time + 0.03);
-                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + n.time + n.dur);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(ctx.currentTime + n.time);
-                    osc.stop(ctx.currentTime + n.time + n.dur + 0.02);
-                });
-            } catch (e) { }
+        function stopAllAudio() {
+            if (activeAudio) {
+                activeAudio.pause();
+                activeAudio.currentTime = 0;
+                activeAudio = null;
+            }
+            if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+            }
         }
 
-        function playGentleRetry() {
-            try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                const ctx = new AudioCtx();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = "sine";
-                osc.frequency.setValueAtTime(300, ctx.currentTime);
-                osc.frequency.setValueAtTime(245, ctx.currentTime + 0.18);
-                gain.gain.setValueAtTime(0.14, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.36);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + 0.38);
-            } catch (e) { }
+        function playTtsFallback(text, rate = 0.72, pitch = 1.15) {
+            if (!("speechSynthesis" in window)) return;
+            const indoVoice = availableVoices.find(v => v.lang && v.lang.toLowerCase().startsWith("id"));
+            const utter = new SpeechSynthesisUtterance(text);
+            if (indoVoice) utter.voice = indoVoice;
+            utter.lang = "id-ID";
+            utter.rate = rate;
+            utter.pitch = pitch;
+            utter.volume = 1.0;
+            window.speechSynthesis.speak(utter);
+        }
+
+        // Prioritas 1: putar file ./audio/<key>.mp3 jika ada; Prioritas 2: TTS lembut yang bersih
+        function playAudioWithFallback(key, fallbackSpeakText, rate = 0.70, pitch = 1.12) {
+            stopAllAudio();
+            const audio = new Audio(`./audio/${key}.mp3`);
+            activeAudio = audio;
+
+            audio.play().catch(() => {
+                playTtsFallback(fallbackSpeakText, rate, pitch);
+            });
         }
 
         function spawnFloatingStars() {
@@ -623,60 +613,14 @@
             }
         }
 
-        // Pelafalan huruf dengan tempo pelan (rate = 0.62) agar jelas dan tidak cepat-cepat
-        function speakHijaiyahItem(item) {
-            if (!("speechSynthesis" in window) || !item) return;
-            window.speechSynthesis.cancel();
-
-            const arabicVoice = availableVoices.find(v => v.lang && v.lang.toLowerCase().startsWith("ar"));
-            const indoVoice = availableVoices.find(v => v.lang && v.lang.toLowerCase().startsWith("id"));
-
-            const utter = new SpeechSynthesisUtterance();
-            if (arabicVoice) {
-                utter.text = item.char;
-                utter.voice = arabicVoice;
-                utter.lang = arabicVoice.lang;
-                utter.rate = 0.60;
-                utter.pitch = 1.05;
-            } else {
-                utter.text = item.spokenText;
-                if (indoVoice) utter.voice = indoVoice;
-                utter.lang = "id-ID";
-                utter.rate = 0.64;
-                utter.pitch = 1.12;
-            }
-
-            window.speechSynthesis.speak(utter);
-        }
-
-        // Ucapan pujian ceria dengan pelafalan "MasyaAlloh" (vokal o) dan tempo santai
-        function speakCheerfulPraise() {
-            if (!("speechSynthesis" in window)) return;
-            window.speechSynthesis.cancel();
-
-            const indoVoice = availableVoices.find(v => v.lang && v.lang.toLowerCase().startsWith("id"));
-
-            const u1 = new SpeechSynthesisUtterance("MasyaAlloh!");
-            if (indoVoice) u1.voice = indoVoice;
-            u1.lang = "id-ID";
-            u1.rate = 0.80;
-            u1.pitch = 1.32;
-            u1.volume = 1.0;
-
-            const u2 = new SpeechSynthesisUtterance("Hebat sekali!");
-            if (indoVoice) u2.voice = indoVoice;
-            u2.lang = "id-ID";
-            u2.rate = 0.78;
-            u2.pitch = 1.38;
-            u2.volume = 1.0;
-
-            window.speechSynthesis.speak(u1);
-            window.speechSynthesis.speak(u2);
-        }
-
         function speakCurrent() {
             const item = currentQuestions[currentIndex];
-            speakHijaiyahItem(item);
+            if (!item) return;
+            playAudioWithFallback(item.audioKey, item.fallbackLabel, 0.68, 1.08);
+        }
+
+        function speakCheerfulPraise() {
+            playAudioWithFallback("masyaallah-hebat", "MasyaAlloh, Hebat!", 0.85, 1.28);
         }
 
         function shuffle(array) {
@@ -722,7 +666,7 @@
                 container.appendChild(btn);
             });
 
-            setTimeout(() => speakCurrent(), 280);
+            setTimeout(() => speakCurrent(), 260);
         }
 
         function checkAnswer(button, selected, correct) {
@@ -737,7 +681,6 @@
                 document.getElementById("star-score").textContent = stars;
 
                 const subText = CHEER_SUBTITLES[currentIndex % CHEER_SUBTITLES.length];
-                playCheerMelody();
                 spawnFloatingStars();
 
                 feedbackBox.className = "feedback-banner show-success";
@@ -746,7 +689,7 @@
           <div class="feedback-sub">${subText}</div>
         `;
 
-                setTimeout(() => speakCheerfulPraise(), 420);
+                setTimeout(() => speakCheerfulPraise(), 220);
 
                 setTimeout(() => {
                     currentIndex++;
@@ -755,14 +698,13 @@
                     } else {
                         showFinishScreen();
                     }
-                }, 2350);
+                }, 2100);
             } else {
                 button.classList.add("wrong");
                 button.disabled = true;
-                playGentleRetry();
                 feedbackBox.className = "feedback-banner show-retry";
                 feedbackBox.innerHTML = "Hampir tepat! Yuk coba dengarkan lagi ya! 🔊";
-                setTimeout(() => speakCurrent(), 260);
+                setTimeout(() => speakCurrent(), 240);
             }
         }
 
@@ -771,13 +713,12 @@
             document.getElementById("finish-screen").classList.remove("hidden");
             document.getElementById("final-summary").innerHTML =
                 `Kamu berhasil mengumpulkan <strong>${stars} Bintang</strong> dari ${currentQuestions.length} soal!<br>Terus semangat belajar mengaji ya!`;
-            playCheerMelody();
             spawnFloatingStars();
-            setTimeout(() => speakCheerfulPraise(), 420);
+            setTimeout(() => speakCheerfulPraise(), 250);
         }
 
         function goHome() {
-            window.speechSynthesis.cancel();
+            stopAllAudio();
             document.getElementById("game-screen").classList.add("hidden");
             document.getElementById("finish-screen").classList.add("hidden");
             document.getElementById("start-screen").classList.remove("hidden");
